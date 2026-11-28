@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d1c">
+<title>VisionAI — Create without limits</title>
+<style>
+:root{--bg:#0d0b16;--panel:#171426;--panel2:#211b35;--text:#f7f4ff;--muted:#aaa2bd;--purple:#9b70ff;--pink:#e879f9;--line:#302943}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#30204d 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900;color:white}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.hero{padding:26px 0 22px}.eyebrow{color:#c6aaff;font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:10px 0}.grad{background:linear-gradient(90deg,#c4a7ff,#f0a1ed);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:600px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px}.stat,.card{background:linear-gradient(145deg,var(--panel),#14111f);border:1px solid var(--line);border-radius:18px;padding:15px}.stat strong{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:15px}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}.tab,button{border:0;border-radius:12px;padding:11px 13px;font-weight:700;cursor:pointer}.tab{background:var(--panel2);color:var(--muted);font-size:13px}.tab.active{background:#6544a5;color:white}
+label{display:block;color:#dcd5eb;font-size:13px;font-weight:650;margin:13px 0 7px}textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#100d1b;color:var(--text);padding:12px;font:inherit;outline:none}textarea{min-height:112px;resize:vertical}input[type=file]{font-size:12px}button.primary{background:linear-gradient(100deg,#8557e8,#c05ad4);color:white;width:100%;margin-top:14px}button.secondary{background:var(--panel2);color:white}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+.preview{min-height:300px;border:1px dashed #574674;border-radius:16px;background:radial-gradient(circle at 50% 40%,#33224e,#151120 65%);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}.preview .symbol{font-size:42px}.preview h3{margin:10px 0 5px}.preview p{color:var(--muted);font-size:13px;max-width:300px;margin:auto;line-height:1.5}
+.notice{margin-top:15px;border:1px solid #67512d;background:#2b2116;color:#f5d9a8;border-radius:13px;padding:12px;font-size:12px;line-height:1.5}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.feature b{display:block;margin:7px 0 4px}.feature span{font-size:12px;color:var(--muted);line-height:1.4}
+footer{padding:28px 0 12px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.features{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding-top:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">V</div>VisionAI</div><div class="pill">EARLY ACCESS · DEMO</div></header>
+<section class="hero"><div class="eyebrow">Your ideas, moving</div><h1>Create videos with <span class="grad">AI magic.</span></h1><p>A simple creative studio for turning prompts and pictures into video concepts. This first version is a front-end demo built to work on your phone.</p></section>
+<div class="stats"><div class="stat"><strong>4 tools</strong><span>Creative workspace</span></div><div class="stat"><strong>Mobile first</strong><span>Made for your phone</span></div><div class="stat"><strong>Free demo</strong><span>No payment required</span></div></div>
+<div class="layout">
+<section class="card">
+<h2>Start creating</h2><p class="sub">Choose a creation mode and describe what you want to make.</p>
+<div class="tabs" role="tablist"><button class="tab active" data-mode="text">Text to video</button><button class="tab" data-mode="image">Image to video</button><button class="tab" data-mode="avatar">AI avatar</button><button class="tab" data-mode="edit">Video editor</button></div>
+<label for="prompt" id="promptLabel">Describe your video</label><textarea id="prompt" placeholder="Example: A cinematic sunrise over a green African landscape, gentle camera movement, warm golden light..."></textarea>
+<div id="uploadWrap" hidden><label for="imageUpload">Choose an image (optional in this demo)</label><input id="imageUpload" type="file" accept="image/*"></div>
+<div id="avatarWrap" hidden><label for="script">Avatar script</label><textarea id="script" placeholder="Write what your presenter should say..."></textarea></div>
+<div id="editWrap" hidden><label for="videoUpload">Choose a video to edit</label><input id="videoUpload" type="file" accept="video/*"></div>
+<label for="format">Video format</label><select id="format"><option>Vertical 9:16 — TikTok / Reels / Shorts</option><option>Landscape 16:9 — YouTube</option><option>Square 1:1 — Social posts</option></select>
+<button class="primary" id="createBtn">Create demo preview</button>
+<p class="note">This button creates a local demo status only. It does not call an AI service or produce a generated video yet.</p>
+</section>
+<section class="card">
+<h2>Your workspace</h2><p class="sub">Preview area and recent activity.</p>
+<div class="preview" id="preview"><div><div class="symbol">✦</div><h3>Your next idea starts here</h3><p>Choose a tool, enter your idea, then tap “Create demo preview”.</p></div></div>
+<div class="notice"><b>Demo notice:</b> Real AI generation, accounts, cloud saving, credits and payments are not connected yet. We'll add these in later steps without putting secret API keys in the website.</div>
+</section>
+</div>
+<div class="features"><div class="feature">✍️<b>Text to video</b><span>Turn a written idea into a video prompt.</span></div><div class="feature">🖼️<b>Image to video</b><span>Start with a picture and plan its motion.</span></div><div class="feature">🎙️<b>AI avatars</b><span>Prepare a script for a virtual presenter.</span></div></div>
+<footer>VisionAI · Early access prototype · Built for mobile</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], promptLabel=document.getElementById('promptLabel'), prompt=document.getElementById('prompt');
+let mode='text';
+const configs={
+ text:{label:'Describe your video',placeholder:'Example: A cinematic sunrise over a green African landscape, gentle camera movement, warm golden light...'},
+ image:{label:'Describe how your image should move',placeholder:'Example: Slowly zoom in as the clouds move and the grass sways in the wind...'},
+ avatar:{label:'Describe your presenter video',placeholder:'Example: A friendly presenter introducing my new clothing business...'},
+ edit:{label:'Describe the edits you want',placeholder:'Example: Trim the beginning, add bold captions and make it vertical for Reels...'}
+};
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+ mode=btn.dataset.mode;tabs.forEach(x=>x.classList.toggle('active',x===btn));
+ promptLabel.textContent=configs[mode].label;prompt.placeholder=configs[mode].placeholder;
+ document.getElementById('uploadWrap').hidden=mode!=='image';
+ document.getElementById('avatarWrap').hidden=mode!=='avatar';
+ document.getElementById('editWrap').hidden=mode!=='edit';
+ document.getElementById('createBtn').textContent=mode==='edit'?'Prepare edit preview':'Create demo preview';
+}));
+document.getElementById('createBtn').addEventListener('click',()=>{
+ const text=prompt.value.trim();
+ if(!text){prompt.focus();alert('Please describe your video idea first.');return;}
+ const names={text:'Text-to-video concept',image:'Image-to-video concept',avatar:'AI avatar script concept',edit:'Video editing plan'};
+ document.getElementById('preview').innerHTML='<div><div class="symbol">✓</div><h3>'+names[mode]+' saved in this preview</h3><p>'+escapeText(text)+'</p><p style="margin-top:12px;color:#c6aaff">Demo only — no video has been generated.</p></div>';
+});
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
